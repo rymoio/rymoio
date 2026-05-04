@@ -1,0 +1,133 @@
+---
+import Base from '../layouts/Base.astro';
+
+const links = [
+  { href: "https://garden.rymo.io",                    label: "garden"   },
+  { href: "https://ryancmorrissey.com",                 label: "about"    },
+  { href: "https://linkedin.com/in/ryancmorrissey",    label: "linkedin" },
+  { href: "https://github.com/ryancmorrissey",          label: "github"   },
+  { href: "https://ebird.org/profile/ryancmorrissey",   label: "ebird"    },
+];
+---
+
+<Base title="rymo.io">
+  <main>
+    <header>
+      <h1 class="name">Ryan Morrissey</h1>
+      <p class="tagline">ai <span class="sep">·</span> birds <span class="sep">·</span> systems</p>
+    </header>
+
+    <div class="rule"></div>
+
+    <nav aria-label="Links">
+      <ul>
+        {links.map(link => (
+          <li>
+            <a href={link.href} target="_blank" rel="noopener">
+              <span class="link-label">{link.label}</span>
+              <svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7"/><path d="M7 7h10v10"/>
+              </svg>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="rule"></div>
+
+    <footer>
+      <p class="colophon">
+        built with <a href="https://astro.build" target="_blank" rel="noopener">astro</a>
+        <span class="sep">·</span>
+        set in <em>Maple Mono</em> &amp; <em class="serif-inline">Instrument Serif</em>
+        <span class="sep">·</span>
+        denver, co
+      </p>
+    </footer>
+  </main>
+</Base>
+
+<style>
+  main {
+    width: 100%;
+    max-width: 480px;
+    padding: 3rem 1.75rem;
+    animation: fadeUp 0.55s ease-out both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  header { margin-bottom: 1.75rem; }
+
+  .name {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(2.6rem, 7vw, 3.4rem);
+    line-height: 1.05;
+    color: var(--fg);
+    letter-spacing: -0.015em;
+  }
+
+  .tagline {
+    margin-top: 0.55rem;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-weight: 300;
+    color: var(--fg-muted);
+    letter-spacing: 0.05em;
+  }
+
+  .sep { color: var(--rule-color); margin: 0 0.25em; }
+  .rule { height: 1px; background: var(--rule-color); margin: 1.5rem 0; }
+
+  nav ul { list-style: none; }
+
+  nav a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.7rem 0;
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule-color);
+    transition: border-color 0.18s ease;
+  }
+
+  nav li:last-child a { border-bottom: none; }
+  nav a:hover { border-color: var(--accent); }
+  nav a:hover .link-label { color: var(--accent); }
+  nav a:hover .icon { color: var(--accent); transform: translate(1px, -1px); }
+
+  .link-label {
+    font-family: var(--mono);
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--fg);
+    letter-spacing: 0.03em;
+    transition: color 0.18s ease;
+  }
+
+  .icon {
+    color: var(--fg-muted);
+    transition: color 0.18s ease, transform 0.18s ease;
+  }
+
+  .colophon {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    font-weight: 300;
+    color: var(--fg-muted);
+    letter-spacing: 0.03em;
+  }
+
+  .colophon a { color: var(--fg-muted); text-decoration: underline; text-underline-offset: 2px; transition: color 0.18s ease; }
+  .colophon a:hover { color: var(--accent); }
+  .colophon em { font-style: italic; }
+  .serif-inline { font-family: var(--serif); font-style: italic; font-size: 0.75rem; }
+
+  @media (max-width: 480px) { main { padding: 2rem 1.25rem; } }
+</style>
