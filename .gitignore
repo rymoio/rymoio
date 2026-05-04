@@ -1,0 +1,29 @@
+# Astro
+.astro/
+dist/
+
+# Node
+node_modules/
+*.log
+npm-debug.log*
+*.tsbuildinfo
+.npm
+
+# Environment variables (secrets live in Cloudflare dashboard)
+.env
+.env.local
+.env.*.local
+
+# Cloudflare
+.wrangler/
+
+# macOS
+.DS_Store
+._*
+.AppleDouble
+.LSOverride
+*.icloud
+
+# Tooling
+.claude/
+.codex/

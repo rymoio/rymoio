@@ -12,6 +12,40 @@ const links = [
 
 <Base title="rymo.io">
 	<main>
+		<button class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme">
+			<svg
+				class="icon-sun"
+				width="16"
+				height="16"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="1.75"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				aria-hidden="true"
+			>
+				<circle cx="12" cy="12" r="4"></circle>
+				<path
+					d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+				></path>
+			</svg>
+			<svg
+				class="icon-moon"
+				width="16"
+				height="16"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="1.75"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				aria-hidden="true"
+			>
+				<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+			</svg>
+		</button>
+
 		<header>
 			<h1 class="name">Ryan Morrissey</h1>
 			<p class="tagline">ai <span class="sep">·</span> birds <span class="sep">·</span> systems</p>
@@ -56,9 +90,11 @@ const links = [
 			<p class="colophon">
 				built with <a href="https://astro.build" target="_blank" rel="noopener">astro</a>
 				<span class="sep">·</span>
-				set in <em>Maple Mono</em> &amp; <em class="serif-inline">Instrument Serif</em>
-				<span class="sep">·</span>
-				denver, co
+				set in <a href="https://font.subf.dev/en/" target="_blank" rel="noopener"><em>Maple Mono</em></a>
+				&amp;
+				<a href="https://github.com/Instrument/instrument-serif" target="_blank" rel="noopener"
+					><em class="serif-inline">Instrument Serif</em></a
+				>
 			</p>
 		</footer>
 	</main>
@@ -66,10 +102,17 @@ const links = [
 
 <style>
 	main {
+		position: relative;
 		width: 100%;
 		max-width: 480px;
 		padding: 3rem 1.75rem;
 		animation: fadeUp 0.55s ease-out both;
+	}
+
+	.theme-toggle {
+		position: absolute;
+		top: 1.25rem;
+		right: 1.25rem;
 	}
 
 	@keyframes fadeUp {
@@ -107,7 +150,8 @@ const links = [
 	}
 
 	.sep {
-		color: var(--rule-color);
+		color: var(--fg-muted);
+		font-size: 1.1em;
 		margin: 0 0.25em;
 	}
 	.rule {
@@ -166,6 +210,7 @@ const links = [
 		font-weight: 300;
 		color: var(--fg-muted);
 		letter-spacing: 0.03em;
+		line-height: 1.8;
 	}
 
 	.colophon a {
@@ -185,10 +230,25 @@ const links = [
 		font-style: italic;
 		font-size: 0.75rem;
 	}
+	.nowrap {
+		white-space: nowrap;
+	}
 
 	@media (max-width: 480px) {
 		main {
 			padding: 2rem 1.25rem;
+		}
+	}
+
+	@media (max-width: 360px) {
+		main {
+			padding: 1.5rem 1rem;
+		}
+		.name {
+			font-size: clamp(2rem, 9vw, 2.6rem);
+		}
+		.colophon {
+			font-size: 0.62rem;
 		}
 	}
 </style>

@@ -16,6 +16,15 @@ const { title } = Astro.props;
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
 
+    <!-- Prevent flash of wrong theme before CSS loads -->
+    <script is:inline>
+      (function () {
+        var stored = localStorage.getItem('rymo-theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', stored || (prefersDark ? 'dark' : 'light'));
+      })();
+    </script>
+
     <style is:global>
       @font-face {
         font-family: 'Maple Mono';
@@ -47,16 +56,38 @@ const { title } = Astro.props;
       }
 
       :root {
-        /* olive/sienna palette */
-        --bg:        #EDEAD4;   /* warm parchment with a green lean */
-        --fg:        #252318;   /* near-black, warm */
-        --fg-muted:  #7A7660;   /* olive-toned mid gray */
-        --accent:    #C2601F;   /* burnt sienna — links, hover */
-        --accent-2:  #5A6640;   /* deep olive — secondary accent */
-        --rule-color:#C8C4A8;   /* muted warm tan */
+        /* Light theme — olive/sienna palette */
+        --bg:         #EDEAD4;
+        --fg:         #252318;
+        --fg-muted:   #7A7660;
+        --accent:     #C2601F;
+        --accent-2:   #5A6640;
+        --rule-color: #C8C4A8;
 
         --mono: 'Maple Mono', 'SF Mono', 'Cascadia Code', ui-monospace, monospace;
         --serif: 'Instrument Serif', Georgia, serif;
+      }
+
+      /* Dark theme — same palette shifted for night */
+      :root[data-theme="dark"] {
+        --bg:         #15170E;
+        --fg:         #EAE6CC;
+        --fg-muted:   #8C896E;
+        --accent:     #D4884A;
+        --accent-2:   #8EAA64;
+        --rule-color: #2C2E1E;
+      }
+
+      /* Respect OS preference when no manual override is stored */
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg:         #15170E;
+          --fg:         #EAE6CC;
+          --fg-muted:   #8C896E;
+          --accent:     #D4884A;
+          --accent-2:   #8EAA64;
+          --rule-color: #2C2E1E;
+        }
       }
 
       *, *::before, *::after {
@@ -85,11 +116,59 @@ const { title } = Astro.props;
         background: var(--accent);
         color: var(--bg);
       }
+
+      .theme-toggle {
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: var(--fg-muted);
+        padding: 0.35rem;
+        line-height: 0;
+        transition: color 0.18s ease;
+      }
+      .theme-toggle:hover {
+        color: var(--accent);
+      }
+
+      /* Sun = light mode; Moon = dark mode */
+      .icon-sun  { display: block; }
+      .icon-moon { display: none;  }
+
+      :root[data-theme="dark"] .icon-sun  { display: none;  }
+      :root[data-theme="dark"] .icon-moon { display: block; }
+
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .icon-sun  { display: none;  }
+        :root:not([data-theme="light"]) .icon-moon { display: block; }
+      }
     </style>
 
     <title>{title}</title>
   </head>
   <body>
     <slot />
+
+    <script>
+      const root = document.documentElement;
+      const btn = document.getElementById('theme-toggle');
+      const KEY = 'rymo-theme';
+
+      function setTheme(theme: string) {
+        root.setAttribute('data-theme', theme);
+        localStorage.setItem(KEY, theme);
+        btn?.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`);
+      }
+
+      btn?.addEventListener('click', () => {
+        setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      });
+
+      /* Sync with OS when the user hasn't pinned a preference */
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+        if (!localStorage.getItem(KEY)) {
+          root.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+        }
+      });
+    </script>
   </body>
 </html>
